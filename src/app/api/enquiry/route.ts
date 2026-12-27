@@ -85,6 +85,7 @@ export async function POST(request: Request) {
     await sendEmail(apiKey, {
       from,
       to: [enquiry.email],
+      reply_to: to,
       subject: "We received your enquiry — Euro Forge",
       text: [
         `Hello ${enquiry.name},`,
