@@ -1,0 +1,96 @@
+import Link from "next/link";
+import { Product3DViewer } from "@/components/three/Product3DViewer";
+import { PhotoGallery } from "@/components/ui/PhotoGallery";
+import { publicAssetIfAvailable } from "@/lib/public-asset";
+
+export type Crumb = { label: string; href?: string };
+
+export type ProductDetailProps = {
+  /** Model number as shown to buyers, e.g. "EF 131" or "A-194". */
+  code: string;
+  name: string;
+  family: string;
+  description: string;
+  path: string;
+  /** Trail after "Home", ending with the product itself (no href). */
+  breadcrumbs: Crumb[];
+  images: string[];
+  model?: string;
+  details: string[];
+  detailsTitle: string;
+  detailsNote?: string;
+  related: { label: string; href: string }[];
+  back: { label: string; href: string };
+};
+
+/** Product detail layout shared by the automotive range and the tools section. */
+export function ProductDetail({ code, name, family, description, path, breadcrumbs, images: candidateImages, model, details, detailsTitle, detailsNote, related, back }: ProductDetailProps) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.euroforge.co.in";
+  const images = candidateImages.flatMap((src) => publicAssetIfAvailable(src) ?? []);
+  const modelUrl = model ? publicAssetIfAvailable(model) : undefined;
+  const title = `${code} ${name}`;
+  const trail: Crumb[] = [{ label: "Home", href: "/" }, ...breadcrumbs];
+
+  return <><section className="page-hero product-page-head">
+    <div className="shell">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name,
+        sku: code,
+        category: family,
+        description,
+        brand: { "@type": "Brand", name: "Euro Forge" },
+        url: `${siteUrl}${path}`,
+      }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: trail.filter((crumb, index) => crumb.href || index === trail.length - 1).map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.label,
+          item: `${siteUrl}${crumb.href ?? path}`,
+        })),
+      }) }} />
+      <nav aria-label="Breadcrumb" className="breadcrumbs">
+        {trail.map((crumb, index) => <span key={crumb.label} style={{ display: "contents" }}>
+          {index > 0 && <span aria-hidden>/</span>}
+          {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <span aria-current={index === trail.length - 1 ? "page" : undefined}>{crumb.label}</span>}
+        </span>)}
+      </nav>
+      <div className="product-detail" style={{ marginTop: "var(--space-xl)" }}>
+        <Product3DViewer imageFit="contain" imageUrl={images[0]} label={`Euro Forge ${title}`} modelUrl={modelUrl} />
+        <div className="product-detail-copy">
+          <h1 className="display product-detail-title">{title}</h1>
+          <p className="body-copy">{description}</p>
+          <Link className="btn btn-primary" href={`/contact?product=${encodeURIComponent(`${code} — ${name}`)}`}>Enquire about this product</Link>
+          {details.length > 0 && <>
+            <h2 className="section-title">{detailsTitle}</h2>
+            {detailsNote && <p className="muted" style={{ margin: "var(--space-sm) 0 var(--space-md)", fontSize: "var(--text-sm)" }}>{detailsNote}</p>}
+            <ul className="spec-list" style={detailsNote ? undefined : { marginTop: "var(--space-md)" }}>{details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+          </>}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section className="section topline product-page-more">
+    <div className="shell">
+      {images.length > 1 && <div className="product-subsection">
+        <h2 className="section-title">More photos of {code}</h2>
+        <PhotoGallery className="product-photo-gallery" images={images.slice(1).map((src, index) => ({ src, alt: `Euro Forge ${title}, photo ${index + 2}` }))} label={`${code} product photos`} objectFit="contain" />
+      </div>}
+      {related.length > 0 && <div className="product-subsection">
+        <h2 className="section-title">Related {family.toLowerCase()} products</h2>
+        <div className="related-list">{related.map((item) => <Link className="related-link" href={item.href} key={item.href}>{item.label}</Link>)}</div>
+      </div>}
+      <nav aria-label="Related product information" className="product-info-links">
+        <span className="label">More buyer information</span>
+        <Link href="/manufacturing">Manufacturing overview</Link>
+        <Link href="/quality">Quality information</Link>
+        <Link href="/catalogue">Product catalogue</Link>
+      </nav>
+      <Link className="back-link" href={back.href}>{back.label}</Link>
+    </div>
+  </section></>;
+}
