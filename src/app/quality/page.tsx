@@ -17,7 +17,7 @@ export default function QualityPage() {
     <section className="section topline"><div className="shell" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 42, alignItems: "center" }}><div><h2 className="section-title" style={{ marginBottom: "var(--space-md)" }}>A lab for testing and training</h2><p className="body-copy">We run our own lab for product checks and for training the people who make the tools.</p></div><AssetImage alt="Euro Forge testing and training lab" label="Euro Forge training and testing lab" src={publicAssetIfAvailable(assets.lab)} /></div></section>
     <section className="section topline"><div className="shell">
       <SectionHeading title="Inside the lab" copy="Testing equipment and training sessions at Euro Forge." />
-      <PhotoGallery images={assets.trainingAndTesting.map((src, index) => ({ src, alt: `Euro Forge training and testing lab ${index + 1}` })).filter(({ src }) => Boolean(publicAssetIfAvailable(src)))} label="Euro Forge training and testing lab" />
+      <PhotoGallery images={assets.trainingAndTesting.filter(({ src }) => Boolean(publicAssetIfAvailable(src)))} label="Euro Forge training and testing lab" />
     </div></section>
   </>;
 }

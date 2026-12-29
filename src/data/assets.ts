@@ -3,6 +3,9 @@ export const assets = {
   cataloguePdf: "/assets/catalogue/Catalogue.pdf",
   /** Catalogue.pdf rendered page by page for the on-page preview. Re-export these when the PDF changes. */
   cataloguePages: Array.from({ length: 40 }, (_, index) => `/assets/catalogue/pages/page-${String(index + 1).padStart(2, "0")}.webp`),
+  profilePdf: "/assets/company-profile/Euro-Forge-Company-Profile.pdf",
+  /** The company profile presentation, one image per slide. Re-export these when the PDF changes. */
+  profileSlides: Array.from({ length: 37 }, (_, index) => `/assets/company-profile/slides/slide-${String(index + 1).padStart(2, "0")}.webp`),
   catalogueCover: "/assets/catalogue/catalogue-cover.jpeg",
   factory: "/assets/factory photos/389A8961.JPG",
   machinery: "/assets/factory photos/389A8963.JPG",
@@ -34,13 +37,15 @@ export const assets = {
     "/assets/factory photos/389A9025.JPG",
     "/assets/factory photos/389A9482.JPG",
   ],
+  /** The salt spray photo is left out here because it is `lab`, shown just above this gallery. */
   trainingAndTesting: [
-    "/assets/training and testing/1.png",
-    "/assets/training and testing/2.png",
-    "/assets/training and testing/3.png",
-    "/assets/training and testing/4.png",
-    "/assets/training and testing/5.png",
-    "/assets/training and testing/6.png",
+    { src: "/assets/training and testing/spectrometer.jpg", alt: "Spectrometer for checking the chemical composition of steel" },
+    { src: "/assets/training and testing/plating-thickness-tester.jpg", alt: "Digital plating thickness tester" },
+    { src: "/assets/training and testing/2.png", alt: "Torque curve on the computerised torque tester" },
+    { src: "/assets/training and testing/3.png", alt: "Team training session at Euro Forge" },
+    { src: "/assets/training and testing/4.png", alt: "Setting up a test on the computerised torque tester" },
+    { src: "/assets/training and testing/5.png", alt: "Digital Rockwell hardness tester in use" },
+    { src: "/assets/training and testing/6.png", alt: "Placing a sample in the torque test fixture" },
   ],
   displayRoom: [
     "/assets/meeting/12f428b8-4473-466f-99b9-8f08020c0093.JPG",

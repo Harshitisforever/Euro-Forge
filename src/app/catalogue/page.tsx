@@ -24,5 +24,16 @@ export default function CataloguePage() {
       </div>
       <p className="catalogue-note">Want to zoom in or print? <a href={assets.cataloguePdf} rel="noreferrer" style={{ textDecoration: "underline" }} target="_blank">Open the catalogue PDF</a>.</p>
     </div></section>
+    <section className="section topline" id="company-profile"><div className="shell" style={{ display: "grid", gridTemplateColumns: ".8fr 1.2fr", gap: 44, alignItems: "center" }}>
+      <div><AssetImage alt="Euro Forge company profile presentation" className="profile-cover" label="Euro Forge company profile" src={publicAssetIfAvailable(assets.profileSlides[0])} /></div><div><SectionHeading title="Company profile and quality overview" copy={`A ${assets.profileSlides.length}-slide walkthrough of our units, certifications, production stages, testing and dispatch.`} />
+        <div className="section-action-row"><a className="btn btn-primary" download href={assets.profilePdf}>Download profile <ArrowDownToLine aria-hidden size={15} /></a><a className="btn" href={assets.profilePdf} rel="noreferrer" target="_blank">Open in new tab</a></div>
+      </div>
+    </div></section>
+    <section className="section topline"><div className="shell"><h2 className="section-title" style={{ marginBottom: "var(--space-lg)" }}>Preview the company profile</h2>
+      <div aria-label="Company profile slides" className="catalogue-pages" role="region" tabIndex={0}>
+        {assets.profileSlides.map((src, index) => <img alt={`Euro Forge company profile, slide ${index + 1} of ${assets.profileSlides.length}`} decoding="async" height={900} key={src} loading="lazy" src={src} width={1600} />)}
+      </div>
+      <p className="catalogue-note">Want to zoom in or print? <a href={assets.profilePdf} rel="noreferrer" style={{ textDecoration: "underline" }} target="_blank">Open the company profile PDF</a>.</p>
+    </div></section>
   </>;
 }
