@@ -41,7 +41,6 @@ export const assets = {
   trainingAndTesting: [
     { src: "/assets/training and testing/spectrometer.jpg", alt: "Spectrometer for checking the chemical composition of steel" },
     { src: "/assets/training and testing/plating-thickness-tester.jpg", alt: "Digital plating thickness tester" },
-    { src: "/assets/training and testing/2.png", alt: "Torque curve on the computerised torque tester" },
     { src: "/assets/training and testing/3.png", alt: "Team training session at Euro Forge" },
     { src: "/assets/training and testing/4.png", alt: "Setting up a test on the computerised torque tester" },
     { src: "/assets/training and testing/5.png", alt: "Digital Rockwell hardness tester in use" },
