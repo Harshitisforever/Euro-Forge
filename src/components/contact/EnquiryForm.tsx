@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { z } from "zod";
-import { newlyDevelopedProducts } from "@/data/newly-developed";
+import { newlyDevelopedPages } from "@/data/newly-developed";
 import { products } from "@/data/products";
 
 const enquirySchema = z.object({
@@ -58,7 +58,7 @@ export function EnquiryForm({ initialProduct = "", initialMessage = "", initialD
       <label className="form-field">Company name *<input autoComplete="organization" className="form-control" {...register("company")} aria-describedby={errors.company ? "company-error" : undefined} aria-invalid={errors.company ? true : undefined} />{errors.company && <span className="form-error" id="company-error">{errors.company.message}</span>}</label>
       <label className="form-field">Business phone *<input autoComplete="tel" className="form-control" type="tel" {...register("phone")} aria-describedby={errors.phone ? "phone-error" : undefined} aria-invalid={errors.phone ? true : undefined} />{errors.phone && <span className="form-error" id="phone-error">{errors.phone.message}</span>}</label>
       <label className="form-field">Country *<input autoComplete="country-name" className="form-control" {...register("country")} aria-describedby={errors.country ? "country-error" : undefined} aria-invalid={errors.country ? true : undefined} />{errors.country && <span className="form-error" id="country-error">{errors.country.message}</span>}</label>
-      <label className="form-field">Product / family<select className="form-control" {...register("product")}><option value="">Select an EF product (optional)</option>{products.map((item) => <option key={item.reference} value={`EF ${item.reference} — ${item.name}`}>EF {item.reference} — {item.name}</option>)}{newlyDevelopedProducts.map((item) => <option key={item.id} value={item.name}>{item.name}</option>)}</select></label>
+      <label className="form-field">Product / family<select className="form-control" {...register("product")}><option value="">Select an EF product (optional)</option>{products.map((item) => <option key={item.reference} value={`EF ${item.reference} — ${item.name}`}>EF {item.reference} — {item.name}</option>)}{newlyDevelopedPages.map((item) => <option key={item.id} value={item.name}>{item.name}</option>)}</select></label>
       <label className="form-field">Quantity<input className="form-control" {...register("quantity")} /></label>
       <label className="form-field">Dimensions / application<input className="form-control" {...register("dimensions")} /></label>
       <label className="form-field">Finish<input className="form-control" {...register("finish")} /></label>

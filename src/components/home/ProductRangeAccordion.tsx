@@ -65,7 +65,7 @@ function buildRanges(): Range[] {
     cards: newlyDevelopedProducts.map((item) => ({
       key: item.id,
       title: item.name,
-      meta: "New",
+      meta: item.variants ? plural(item.variants.length, "product") : "New",
       href: newlyDevelopedHref(item),
       image: publicAssetIfAvailable(item.images[0]),
     })),

@@ -1,8 +1,7 @@
-import Link from "next/link";
+import { NewlyDevelopedRow } from "@/components/products/NewlyDevelopedRow";
 import { ProductGrid } from "@/components/products/ProductGrid";
-import { AssetImage } from "@/components/ui/AssetImage";
 import { assets } from "@/data/assets";
-import { newlyDevelopedHref, newlyDevelopedProducts } from "@/data/newly-developed";
+import { newlyDevelopedProducts } from "@/data/newly-developed";
 import { pageMetadata } from "@/lib/page-metadata";
 import { products } from "@/data/products";
 import { publicAssetIfAvailable } from "@/lib/public-asset";
@@ -17,22 +16,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       <section aria-labelledby="newly-developed-heading" className="newly-developed-section" id="newly-developed">
         <h1 className="display" id="newly-developed-heading" style={{ margin: "0 0 var(--space-lg)" }}>Newly developed</h1>
         <p className="body-copy">New additions to the Euro Forge range.</p>
-        {newlyDevelopedProducts.length > 0 ? <div aria-label="Newly developed products" className="product-grid" style={{ marginTop: "var(--space-xl)" }}>
-          {newlyDevelopedProducts.map((product) => <Link className="product-card newly-developed-card" href={newlyDevelopedHref(product)} key={product.id}>
-            <AssetImage
-              alt={`Euro Forge ${product.name}`}
-              label={`Photo coming soon: ${product.name}`}
-              objectFit="contain"
-              src={publicAssetIfAvailable(product.images[0])}
-            />
-            <div className="product-card-info">
-              <h2>{product.name}</h2>
-              <span className="product-reference">New development</span>
-              <p>{product.description}</p>
-              <span className="card-action">View product</span>
-            </div>
-          </Link>)}
-        </div> : <div className="new-products-empty" role="status">
+        {newlyDevelopedProducts.length > 0 ? <NewlyDevelopedRow label="Newly developed products" products={newlyDevelopedProducts} /> : <div className="new-products-empty" role="status">
           <div className="new-products-empty-copy">
             <p className="new-products-kicker">Product development update</p>
             <h2>New products are on the way</h2>
