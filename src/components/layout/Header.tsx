@@ -41,6 +41,7 @@ const links = [
   ["Quality", "/quality"],
   ["Catalogue", "/catalogue"],
   ["Trade Fairs", "/trade-fairs"],
+  ["CSR", "/csr"],
   ["Contact", "/contact"],
 ];
 

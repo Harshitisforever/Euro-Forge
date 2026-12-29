@@ -3,7 +3,7 @@ import { company } from "@/data/company";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Brand } from "@/components/layout/Brand";
 
-const links = [["About Us", "/about"], ["Product Range", "/products"], ["Manufacturing", "/manufacturing"], ["Quality", "/quality"], ["Catalogue", "/catalogue"], ["Trade Fairs", "/trade-fairs"], ["Contact", "/contact"]];
+const links = [["About Us", "/about"], ["Product Range", "/products"], ["Manufacturing", "/manufacturing"], ["Quality", "/quality"], ["Catalogue", "/catalogue"], ["Trade Fairs", "/trade-fairs"], ["CSR", "/csr"], ["Contact", "/contact"]];
 
 export function Footer({ logoAvailable }: { logoAvailable: boolean }) {
   return <footer className="footer">

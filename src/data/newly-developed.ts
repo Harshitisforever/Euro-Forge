@@ -62,6 +62,13 @@ export const newlyDevelopedProducts: NewlyDevelopedProduct[] = [
     details: ["Square drive", "Cranked one-piece bar", "Knurled handle"],
     images: photos("speeder-brace", 1),
   },
+  {
+    id: "automotive-pry-bar",
+    name: "Automotive Pry Bar",
+    description: "A straight pry bar with an angled flat tip and a black handle, shown here in four lengths.",
+    details: ["Angled flat tip", "Black handle grip", "Four lengths shown"],
+    images: photos("pry-bar", 4),
+  },
 ];
 
 /** Every product with its own page, including the ones grouped under a card. */
