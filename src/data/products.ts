@@ -29,7 +29,7 @@ const families: Family[] = [
     details: ["Carbon steel / CRV steel options", "Hardened socket ends where specified", "Chrome-plated, polished, zinc, nickel or black finishes, depending on product", "Sliding tommy bar where specified"],
   },
   {
-    name: "Cross Wheel Wrenches",
+    name: "Cross Wheel Wrenches (Lugwrench)",
     slug: "cross-wheel",
     description: "Cross and jumbo cross wheel spanners built around welded construction, reinforced options and practical socket combinations.",
     refs: [[104, "Cross Wheel / Lug Wrench"], [105, "Jumbo Cross Wheel Spanner"]],

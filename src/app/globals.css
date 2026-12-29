@@ -638,6 +638,9 @@ textarea.form-control { min-height: 148px; padding-block: var(--space-sm); resiz
 .viewer-shell { position: relative; min-height: 420px; overflow: hidden; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
 .viewer-controls { position: absolute; right: var(--space-sm); bottom: var(--space-sm); display: flex; gap: var(--space-xs); }
 
+.photo-grid.product-types { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.product-types .photo-card-caption { color: var(--color-ink); font-weight: 600; }
+
 /* ---------- CSR ---------- */
 .csr-portrait { min-height: 0; aspect-ratio: 4 / 5; max-height: 620px; }
 .csr-portrait img { object-position: center 25%; }
@@ -674,6 +677,7 @@ textarea.form-control { min-height: 148px; padding-block: var(--space-sm); resiz
 }
 
 @media (max-width: 900px) {
+  .photo-grid.product-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-grid.csr-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .leadership-grid { grid-template-columns: minmax(0, 1fr); }
 }
