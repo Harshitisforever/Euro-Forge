@@ -10,6 +10,18 @@ export interface ExportCountry {
   publishingNote?: string;
 }
 
+/** Shared by the United States, Mexico and Canada, which take the same range. */
+const northAmericaCategories = [
+  "Breaker bars",
+  "Automotive pry bars",
+  "Speeder braces",
+  'Cross wheel / lug wrenches (14", 16", 20" truck size, folding)',
+  "Jumbo cross wheel spanners (truck)",
+  "Telescopic lug wrenches",
+  "Drive & socket tools (L-handles)",
+  "5-pc shower valve socket sets",
+];
+
 export const exportCountries: ExportCountry[] = [
   {
     country: "Russia",
@@ -28,8 +40,11 @@ export const exportCountries: ExportCountry[] = [
       "Drive & socket tools",
       "Garage & workshop tools",
       "Combination, ring & open-end spanners",
+      "Automotive pry bars",
+      "Bent bars",
+      "D-rings",
     ],
-    popupText: "Our largest market. We supply the full catalogue here, from wheel and tubular spanners to combination and ring spanners and workshop tools.",
+    popupText: "Our largest market. We supply the full catalogue here, from wheel and tubular spanners to combination and ring spanners and workshop tools, plus automotive pry bars, bent bars and D-rings.",
   },
   {
     country: "Germany",
@@ -45,8 +60,10 @@ export const exportCountries: ExportCountry[] = [
       "L-shape spanners",
       "Spark plug tools",
       "Tyre levers & bench vices",
+      "Bent bars",
+      "D-rings",
     ],
-    popupText: "DIN-standard tubular box spanners, wheel wrenches and tommy bars for leading German tool brands.",
+    popupText: "DIN-standard tubular box spanners, wheel wrenches, tommy bars, bent bars and D-rings for leading German tool brands.",
   },
   {
     country: "Brazil",
@@ -85,8 +102,11 @@ export const exportCountries: ExportCountry[] = [
       "Drive & socket tools",
       "Garage & workshop tools",
       "Combination, ring & open-end spanners",
+      "Automotive pry bars",
+      "Bent bars",
+      "D-rings",
     ],
-    popupText: "Our full Catalogue - from tubular and spark plug spanners to combination and ring spanners and workshop tools.",
+    popupText: "Our full Catalogue - from tubular and spark plug spanners to combination and ring spanners and workshop tools, plus automotive pry bars, bent bars and D-rings.",
   },
   {
     country: "Netherlands",
@@ -130,14 +150,8 @@ export const exportCountries: ExportCountry[] = [
     region: "North America",
     status: "Confirmed",
     mapStatus: "confirmed-export",
-    productCategories: [
-      'Cross wheel / lug wrenches (14", 16", 20" truck size, folding)',
-      "Jumbo cross wheel spanners (truck)",
-      "Telescopic lug wrenches",
-      'Drive & socket tools (L-handles, flex-head breaker bars, long heavy-duty flex-head breaker bars 1/2" & 3/4", speed braces)',
-      "5-pc shower valve socket sets",
-    ],
-    popupText: "Lug wrenches from car to truck sizes, L-handles, breaker bars, speed braces and specialty socket sets for the US market.",
+    productCategories: northAmericaCategories,
+    popupText: "Breaker bars, automotive pry bars, speeder braces, lug wrenches from car to truck sizes and specialty socket sets for the US market.",
   },
   {
     country: "Mexico",
@@ -145,14 +159,17 @@ export const exportCountries: ExportCountry[] = [
     region: "North America",
     status: "Confirmed",
     mapStatus: "confirmed-export",
-    productCategories: [
-      'Cross wheel / lug wrenches (14", 16", 20" truck size, folding)',
-      "Jumbo cross wheel spanners (truck)",
-      "Telescopic lug wrenches",
-      'Drive & socket tools (L-handles, flex-head breaker bars, long heavy-duty flex-head breaker bars 1/2" & 3/4", speed braces)',
-      "5-pc shower valve socket sets",
-    ],
-    popupText: "Lug wrenches from car to truck sizes, L-handles, breaker bars, speed braces and specialty socket sets for the Mexico market.",
+    productCategories: northAmericaCategories,
+    popupText: "Breaker bars, automotive pry bars, speeder braces, lug wrenches from car to truck sizes and specialty socket sets for the Mexico market.",
+  },
+  {
+    country: "Canada",
+    isoCode: "CAN",
+    region: "North America",
+    status: "Confirmed",
+    mapStatus: "confirmed-export",
+    productCategories: northAmericaCategories,
+    popupText: "Breaker bars, automotive pry bars, speeder braces, lug wrenches from car to truck sizes and specialty socket sets for the Canadian market.",
   },
   {
     country: "Ukraine",
@@ -171,8 +188,11 @@ export const exportCountries: ExportCountry[] = [
       "Drive & socket tools",
       "Garage & workshop tools",
       "Combination, ring & open-end spanners",
+      "Automotive pry bars",
+      "Bent bars",
+      "D-rings",
     ],
-    popupText: "Our full catalogue of automotive hand tools and spanners.",
+    popupText: "Our full catalogue of automotive hand tools and spanners, plus automotive pry bars, bent bars and D-rings.",
   },
   {
     country: "United Arab Emirates",

@@ -7,6 +7,7 @@ import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 import worldAtlas from "world-atlas/countries-110m.json";
 import { exportCountries, type ExportCountry } from "@/data/exportCountries";
+import { newlyDevelopedHref, newlyDevelopedProducts } from "@/data/newly-developed";
 import { categories } from "@/data/products";
 
 const topology = worldAtlas as unknown as Topology;
@@ -30,7 +31,7 @@ const exportDestinationGroups = [
   { isoCodes: ["RUS", "BGR", "UKR"] },
   { isoCodes: ["DEU", "NLD", "ESP"] },
   { isoCodes: ["TZA"] },
-  { isoCodes: ["USA", "MEX", "BRA"] },
+  { isoCodes: ["USA", "CAN", "MEX", "BRA"] },
 ];
 const orderedExportDestinations = exportDestinationGroups.flatMap(({ isoCodes }) =>
   isoCodes.flatMap((isoCode) => exportDestinations.filter((country) => country.isoCode === isoCode)),
@@ -45,6 +46,7 @@ const topoJsonIdByIsoCode: Record<string, string> = {
   ESP: "724",
   TZA: "834",
   USA: "840",
+  CAN: "124",
   MEX: "484",
   UKR: "804",
   IND: "356",
@@ -60,8 +62,8 @@ function productFamilyForExportCategory(category: string): string | undefined {
   const exactFamily = categories.find(({ name }) => normalized.includes(name.toLowerCase()));
   if (exactFamily) return exactFamily.slug;
 
-  if (/wheel nut|wheel spanner/.test(normalized)) return "wheel-nut";
   if (/cross wheel|jumbo cross|lug wrench/.test(normalized) && !/telescopic/.test(normalized)) return "cross-wheel";
+  if (/wheel nut|wheel spanner/.test(normalized)) return "wheel-nut";
   if (/angle socket/.test(normalized)) return "angle-socket";
   if (/l-shape|l-shaped/.test(normalized)) return "l-shape";
   if (/tubular/.test(normalized)) return "tubular";
@@ -72,6 +74,12 @@ function productFamilyForExportCategory(category: string): string | undefined {
 }
 
 function productRangeHref(category: string): string {
+  // Newly developed products are not in the EF families, so link to their own pages.
+  const newProduct = newlyDevelopedProducts.find(({ name }) => category.toLowerCase().includes(name.toLowerCase()));
+  if (newProduct) return newlyDevelopedHref(newProduct);
+
+  if (/combination|open-end/i.test(category)) return "/tools/spanners";
+
   const family = productFamilyForExportCategory(category);
   return `/products${family ? `?family=${family}` : ""}#product-index`;
 }
