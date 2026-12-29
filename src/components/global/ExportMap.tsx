@@ -27,15 +27,13 @@ const worldAspectRatio = (worldXMax - worldXMin) / (worldYMax - worldYMin);
 const exportDestinations = exportCountries.filter(({ mapStatus }) => mapStatus === "confirmed-export");
 const homeMarkets = exportCountries.filter(({ mapStatus }) => mapStatus === "home-market");
 const mapCountries = exportCountries.filter(({ mapStatus }) => mapStatus !== "pending");
-const exportDestinationGroups = [
-  { isoCodes: ["RUS", "BGR", "UKR"] },
-  { isoCodes: ["DEU", "NLD", "ESP"] },
-  { isoCodes: ["TZA"] },
-  { isoCodes: ["USA", "CAN", "MEX", "BRA"] },
-];
-const orderedExportDestinations = exportDestinationGroups.flatMap(({ isoCodes }) =>
-  isoCodes.flatMap((isoCode) => exportDestinations.filter((country) => country.isoCode === isoCode)),
-);
+/** Country buttons, one array per row. */
+const exportDestinationRows = [
+  ["RUS", "BGR", "UKR"],
+  ["USA", "MEX", "BRA", "CAN"],
+  ["DEU", "ESP", "NLD"],
+  ["TZA"],
+].map((isoCodes) => isoCodes.flatMap((isoCode) => exportDestinations.filter((country) => country.isoCode === isoCode)));
 const mapCountryByIsoCode = new Map(mapCountries.map((country) => [country.isoCode, country]));
 const topoJsonIdByIsoCode: Record<string, string> = {
   RUS: "643",
@@ -218,6 +216,12 @@ export function ExportMap() {
                   onMouseLeave={() => setHoveredCode((current) => current === country.isoCode ? null : current)}
                 />;
               })}
+              {/* Drawn last so neighbouring countries cannot cover part of the border. */}
+              {projectedCountries.map(({ id, path }) => {
+                const isoCode = mapCountryByTopoJsonId.get(id)?.isoCode;
+                if (!isoCode || (isoCode !== selectedCode && isoCode !== hoveredCode)) return null;
+                return <path aria-hidden="true" className={`map-country-outline${isoCode === selectedCode ? " is-selected" : ""}${isoCode === hoveredCode ? " is-hovered" : ""}`} d={path} key={`outline-${id}`} />;
+              })}
             </svg>
           </div>
           <div aria-label="Map legend" className="export-map-legend">
@@ -232,7 +236,9 @@ export function ExportMap() {
           <div className="export-map-market-nav">
             <div className="export-map-destinations">
               <p className="export-country-categories-label">Export destinations</p>
-              <div className="export-map-destination-list">{orderedExportDestinations.map(renderCountryButton)}</div>
+              <div className="export-map-destination-rows">
+                {exportDestinationRows.map((row) => <div className="export-map-destination-list" key={row[0]?.isoCode}>{row.map(renderCountryButton)}</div>)}
+              </div>
             </div>
             {homeMarkets.length > 0 ? <div className="export-map-destinations">
               <p className="export-country-categories-label">Home market</p>
