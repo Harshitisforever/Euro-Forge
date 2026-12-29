@@ -543,9 +543,9 @@ textarea.form-control { min-height: 148px; padding-block: var(--space-sm); resiz
 .notice { border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-control); padding: var(--space-md) var(--space-lg); background: var(--color-accent-soft); color: var(--color-ink); font-size: 0.9375rem; line-height: 1.6; }
 .notice-success { border-color: var(--color-success-text); background: var(--color-success-soft); }
 .form-status { margin-top: var(--space-md); }
-.catalogue-frame-wrap { border-radius: var(--radius-card); }
-.catalogue-frame-wrap[data-focused="true"], .catalogue-frame-wrap:focus-within { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.catalogue-frame { width: 100%; min-height: 75dvh; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-plate); }
+.catalogue-pages { display: grid; height: 80dvh; gap: var(--space-sm); overflow-y: auto; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-sm); background: var(--color-paper-2); }
+.catalogue-pages:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.catalogue-pages img { display: block; width: 100%; max-width: 1000px; height: auto; margin-inline: auto; background: var(--color-plate); }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); }
 .breadcrumbs a { text-decoration: underline; text-underline-offset: 0.25em; }
 .breadcrumbs a:hover { color: var(--color-ink); }

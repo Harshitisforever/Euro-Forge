@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowDownToLine } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AssetImage } from "@/components/ui/AssetImage";
-import { FrameFocusRing } from "@/components/ui/FrameFocusRing";
 import { assets } from "@/data/assets";
 import { pageMetadata } from "@/lib/page-metadata";
 import { publicAssetIfAvailable } from "@/lib/public-asset";
@@ -15,13 +14,15 @@ export default function CataloguePage() {
       <div className="stat-row" style={{ marginTop: "var(--space-xl)", maxWidth: 760 }}><div className="stat"><strong>40 pages</strong><span>Source catalogue</span></div><div className="stat"><strong>39</strong><span>Product references</span></div><div className="stat"><strong>8</strong><span>Product families</span></div></div>
     </div></section>
     <section className="section topline"><div className="shell" style={{ display: "grid", gridTemplateColumns: ".8fr 1.2fr", gap: 44, alignItems: "center" }}>
-      <div><AssetImage alt="Euro Forge source product catalogue" label="Euro Forge product catalogue" src={publicAssetIfAvailable(assets.catalogueCover)} /></div><div><SectionHeading title="The full EF 100–138 catalogue" copy="Open or download the complete catalogue as a PDF. If the preview below does not load in your browser, use the direct link." />
+      <div><AssetImage alt="Euro Forge source product catalogue" label="Euro Forge product catalogue" src={publicAssetIfAvailable(assets.catalogueCover)} /></div><div><SectionHeading title="The full EF 100–138 catalogue" copy="Open or download the complete catalogue as a PDF. You can also browse every page below." />
         <div className="section-action-row"><a className="btn btn-primary" download href={assets.cataloguePdf}>Download catalogue <ArrowDownToLine aria-hidden size={15} /></a><a className="btn" href={assets.cataloguePdf} rel="noreferrer" target="_blank">Open in new tab</a><Link className="btn" href="/products">Browse online index</Link></div>
       </div>
     </div></section>
-    <section className="section topline"><div className="shell"><h2 className="section-title" style={{ marginBottom: "var(--space-lg)" }}>Preview the catalogue PDF</h2>
-      <FrameFocusRing className="catalogue-frame-wrap"><iframe className="catalogue-frame" loading="lazy" src={`${assets.cataloguePdf}#view=FitH`} title="Euro Forge original product catalogue PDF" /></FrameFocusRing>
-      <p className="catalogue-note">PDF preview availability depends on the source host. If the PDF preview does not load on your device, <a href={assets.cataloguePdf} rel="noreferrer" style={{ textDecoration: "underline" }} target="_blank">open the original catalogue directly</a>.</p>
+    <section className="section topline"><div className="shell"><h2 className="section-title" style={{ marginBottom: "var(--space-lg)" }}>Preview the catalogue</h2>
+      <div aria-label="Catalogue pages" className="catalogue-pages" role="region" tabIndex={0}>
+        {assets.cataloguePages.map((src, index) => <img alt={`Euro Forge catalogue, page ${index + 1} of ${assets.cataloguePages.length}`} decoding="async" height={2263} key={src} loading="lazy" src={src} width={1600} />)}
+      </div>
+      <p className="catalogue-note">Want to zoom in or print? <a href={assets.cataloguePdf} rel="noreferrer" style={{ textDecoration: "underline" }} target="_blank">Open the catalogue PDF</a>.</p>
     </div></section>
   </>;
 }

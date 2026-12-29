@@ -1,6 +1,8 @@
 export const assets = {
   logo: "/assets/hero/logo.png",
   cataloguePdf: "/assets/catalogue/Catalogue.pdf",
+  /** Catalogue.pdf rendered page by page for the on-page preview. Re-export these when the PDF changes. */
+  cataloguePages: Array.from({ length: 40 }, (_, index) => `/assets/catalogue/pages/page-${String(index + 1).padStart(2, "0")}.webp`),
   catalogueCover: "/assets/catalogue/catalogue-cover.jpeg",
   factory: "/assets/factory photos/389A8961.JPG",
   machinery: "/assets/factory photos/389A8963.JPG",
