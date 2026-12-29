@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { assets } from "@/data/assets";
-import { newlyDevelopedProducts } from "@/data/newly-developed";
+import { newlyDevelopedHref, newlyDevelopedProducts } from "@/data/newly-developed";
 import { pageMetadata } from "@/lib/page-metadata";
 import { products } from "@/data/products";
 import { publicAssetIfAvailable } from "@/lib/public-asset";
@@ -17,21 +18,20 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         <h1 className="display" id="newly-developed-heading" style={{ margin: "0 0 var(--space-lg)" }}>Newly developed</h1>
         <p className="body-copy">New additions to the Euro Forge range.</p>
         {newlyDevelopedProducts.length > 0 ? <div aria-label="Newly developed products" className="product-grid" style={{ marginTop: "var(--space-xl)" }}>
-          {newlyDevelopedProducts.map((product) => <article className="product-card newly-developed-card" key={product.id}>
+          {newlyDevelopedProducts.map((product) => <Link className="product-card newly-developed-card" href={newlyDevelopedHref(product)} key={product.id}>
             <AssetImage
-              alt={product.image ? `Euro Forge ${product.name}` : ""}
+              alt={`Euro Forge ${product.name}`}
               label={`Photo coming soon: ${product.name}`}
-              src={product.image ? publicAssetIfAvailable(product.image) : undefined}
+              objectFit="contain"
+              src={publicAssetIfAvailable(product.images[0])}
             />
             <div className="product-card-info">
               <h2>{product.name}</h2>
-              <span className="product-reference">
-                {product.reference ? `EF ${product.reference}` : "New development"}
-                {product.category && <span className="product-card-family">, {product.category}</span>}
-              </span>
+              <span className="product-reference">New development</span>
               <p>{product.description}</p>
+              <span className="card-action">View product</span>
             </div>
-          </article>)}
+          </Link>)}
         </div> : <div className="new-products-empty" role="status">
           <div className="new-products-empty-copy">
             <p className="new-products-kicker">Product development update</p>

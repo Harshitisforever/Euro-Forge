@@ -1,10 +1,51 @@
 export type NewlyDevelopedProduct = {
+  /** Also the page address: /newly-developed/<id>. */
   id: string;
   name: string;
   description: string;
-  image?: string;
-  reference?: string;
-  category?: string;
+  details: string[];
+  /** First image is used on cards and as the main product photo. */
+  images: string[];
 };
 
-export const newlyDevelopedProducts: NewlyDevelopedProduct[] = [];
+const photos = (name: string, count: number) => Array.from({ length: count }, (_, index) => `/assets/newly-developed/${name}-${index + 1}.jpg`);
+
+export const newlyDevelopedProducts: NewlyDevelopedProduct[] = [
+  {
+    id: "breaker-bar-half-inch",
+    name: 'Breaker Bar 1/2" Flex Head',
+    description: 'A 1/2" drive breaker bar with a standard flex head and a knurled grip. Made in the length you need.',
+    details: ['1/2" square drive', "Standard flex head", "Knurled metal grip", "Customizable length"],
+    images: photos("breaker-bar-half-inch", 3),
+  },
+  {
+    id: "breaker-bar-dual-drive",
+    name: 'Breaker Bar 1/2" & 3/4" Flex Head',
+    description: 'One breaker bar with both 1/2" and 3/4" drives on a standard flex head. Made in the length you need.',
+    details: ['1/2" and 3/4" square drives on one head', "Standard flex head", "Ribbed handle grip", "Customizable length"],
+    images: photos("breaker-bar-dual-drive", 2),
+  },
+  {
+    id: "bent-bar",
+    name: "Bent Bar",
+    description: "A three-piece bar with an angled end section. The parts join through a centre sleeve and come apart again for storage.",
+    details: ["Three-piece construction", "Angled section with a slotted end", "Centre connecting sleeve", "Spring-button locking"],
+    images: photos("bent-bar", 2),
+  },
+  {
+    id: "d-ring",
+    name: "D-Ring",
+    description: "A forged lashing D-ring supplied with a formed bracket that wraps around its straight side.",
+    details: ["Forged ring", "Separate formed bracket"],
+    images: photos("d-ring", 3),
+  },
+  {
+    id: "speeder-brace",
+    name: "Speeder Brace",
+    description: "A cranked brace with a square drive and a knurled handle, for running fasteners in and out quickly.",
+    details: ["Square drive", "Cranked one-piece bar", "Knurled handle"],
+    images: photos("speeder-brace", 1),
+  },
+];
+
+export const newlyDevelopedHref = (product: NewlyDevelopedProduct) => `/newly-developed/${product.id}`;

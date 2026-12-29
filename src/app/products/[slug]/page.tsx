@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProductBySlug, products, productSlug } from "@/data/products";
+import { productSpecs } from "@/data/product-specs";
 import { ProductDetail } from "@/components/products/ProductDetail";
 
 export function generateStaticParams() {
@@ -51,6 +52,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     model={product.model}
     name={product.name}
     path={`/products/${slug}`}
+    specs={productSpecs[product.reference]}
     related={related.map((item) => ({ label: `EF ${item.reference} ${item.name}`, href: `/products/${productSlug(item)}` }))}
   />;
 }

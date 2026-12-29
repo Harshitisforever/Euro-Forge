@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { categories, products } from "@/data/products";
-import { newlyDevelopedProducts } from "@/data/newly-developed";
+import { newlyDevelopedHref, newlyDevelopedProducts } from "@/data/newly-developed";
 import { toolCategories, toolListings, toolSlug } from "@/data/tool-categories";
 import { publicAssetIfAvailable } from "@/lib/public-asset";
 
@@ -65,9 +65,9 @@ function buildRanges(): Range[] {
     cards: newlyDevelopedProducts.map((item) => ({
       key: item.id,
       title: item.name,
-      meta: item.reference ?? item.category ?? "New",
-      href: "/products#newly-developed",
-      image: item.image ? publicAssetIfAvailable(item.image) : undefined,
+      meta: "New",
+      href: newlyDevelopedHref(item),
+      image: publicAssetIfAvailable(item.images[0]),
     })),
   };
 

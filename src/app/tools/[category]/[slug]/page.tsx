@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/products/ProductDetail";
+import { productSpecs } from "@/data/product-specs";
 import { getToolCategory, getToolListing, toolCategories, toolFamily, toolListings, toolSlug } from "@/data/tool-categories";
 
 export function generateStaticParams() {
@@ -43,6 +44,8 @@ export default async function ToolProductPage({ params }: { params: Promise<{ ca
     ...siblings.filter((item) => item.group !== listing.group),
   ].slice(0, 3);
 
+  const efReference = /^EF[ -](\d+)$/.exec(listing.reference)?.[1];
+
   return <ProductDetail
     back={{ label: `Back to ${category.name.toLowerCase()}`, href: `/tools/${category.slug}` }}
     breadcrumbs={[
@@ -60,6 +63,7 @@ export default async function ToolProductPage({ params }: { params: Promise<{ ca
     model={listing.model}
     name={listing.name}
     path={`/tools/${category.slug}/${slug}`}
+    specs={efReference ? productSpecs[Number(efReference)] : undefined}
     related={related.map((item) => ({ label: `${item.reference} ${item.name}`, href: `/tools/${category.slug}/${toolSlug(item)}` }))}
   />;
 }

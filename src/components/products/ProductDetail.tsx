@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { Product3DViewer } from "@/components/three/Product3DViewer";
+import { ProductSpecs } from "@/components/products/ProductSpecs";
 import { PhotoGallery } from "@/components/ui/PhotoGallery";
+import type { ProductSpec } from "@/data/product-specs";
 import { publicAssetIfAvailable } from "@/lib/public-asset";
 
 export type Crumb = { label: string; href?: string };
 
 export type ProductDetailProps = {
-  /** Model number as shown to buyers, e.g. "EF 131" or "A-194". */
-  code: string;
+  /** Model number as shown to buyers, e.g. "EF 131" or "A-194". Left out until a number is assigned. */
+  code?: string;
   name: string;
   family: string;
   description: string;
@@ -15,20 +17,23 @@ export type ProductDetailProps = {
   /** Trail after "Home", ending with the product itself (no href). */
   breadcrumbs: Crumb[];
   images: string[];
+  /** Square frames, for full-background photos rather than catalogue cut-outs. */
+  squarePhotos?: boolean;
   model?: string;
   details: string[];
   detailsTitle: string;
   detailsNote?: string;
+  specs?: ProductSpec;
   related: { label: string; href: string }[];
   back: { label: string; href: string };
 };
 
 /** Product detail layout shared by the automotive range and the tools section. */
-export function ProductDetail({ code, name, family, description, path, breadcrumbs, images: candidateImages, model, details, detailsTitle, detailsNote, related, back }: ProductDetailProps) {
+export function ProductDetail({ code, name, family, description, path, breadcrumbs, images: candidateImages, squarePhotos = false, model, details, detailsTitle, detailsNote, specs, related, back }: ProductDetailProps) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.euroforge.co.in";
   const images = candidateImages.flatMap((src) => publicAssetIfAvailable(src) ?? []);
   const modelUrl = model ? publicAssetIfAvailable(model) : undefined;
-  const title = `${code} ${name}`;
+  const title = code ? `${code} ${name}` : name;
   const trail: Crumb[] = [{ label: "Home", href: "/" }, ...breadcrumbs];
 
   return <><section className="page-hero product-page-head">
@@ -59,12 +64,12 @@ export function ProductDetail({ code, name, family, description, path, breadcrum
           {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <span aria-current={index === trail.length - 1 ? "page" : undefined}>{crumb.label}</span>}
         </span>)}
       </nav>
-      <div className="product-detail" style={{ marginTop: "var(--space-xl)" }}>
+      <div className={`product-detail${squarePhotos ? " square-photos" : ""}`} style={{ marginTop: "var(--space-xl)" }}>
         <Product3DViewer imageFit="contain" imageUrl={images[0]} label={`Euro Forge ${title}`} modelUrl={modelUrl} />
         <div className="product-detail-copy">
           <h1 className="display product-detail-title">{title}</h1>
           <p className="body-copy">{description}</p>
-          <Link className="btn btn-primary" href={`/contact?product=${encodeURIComponent(`${code} — ${name}`)}`}>Enquire about this product</Link>
+          <Link className="btn btn-primary" href={`/contact?product=${encodeURIComponent(code ? `${code} — ${name}` : name)}`}>Enquire about this product</Link>
           {details.length > 0 && <>
             <h2 className="section-title">{detailsTitle}</h2>
             {detailsNote && <p className="muted" style={{ margin: "var(--space-sm) 0 var(--space-md)", fontSize: "var(--text-sm)" }}>{detailsNote}</p>}
@@ -76,9 +81,10 @@ export function ProductDetail({ code, name, family, description, path, breadcrum
   </section>
   <section className="section topline product-page-more">
     <div className="shell">
+      {specs && <ProductSpecs specs={specs} title={title} />}
       {images.length > 1 && <div className="product-subsection">
-        <h2 className="section-title">More photos of {code}</h2>
-        <PhotoGallery className="product-photo-gallery" images={images.slice(1).map((src, index) => ({ src, alt: `Euro Forge ${title}, photo ${index + 2}` }))} label={`${code} product photos`} objectFit="contain" />
+        <h2 className="section-title">More photos of {code ?? name}</h2>
+        <PhotoGallery className={`product-photo-gallery${squarePhotos ? " square-photos" : ""}`} images={images.slice(1).map((src, index) => ({ src, alt: `Euro Forge ${title}, photo ${index + 2}` }))} label={`${code ?? name} product photos`} objectFit="contain" />
       </div>}
       {related.length > 0 && <div className="product-subsection">
         <h2 className="section-title">Related {family.toLowerCase()} products</h2>
