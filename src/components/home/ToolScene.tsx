@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
+import { Environment, Lightformer } from "@react-three/drei";
 import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { showcaseTools, type ShowcaseTool } from "@/components/home/showcaseTools";
@@ -41,12 +41,13 @@ function Tool({ id, order, stage, pointer, still }: { id: ShowcaseTool["id"]; or
     const turn = clamp(t, 0, 1);
     action.current = still ? 1 : smoothstep(t, 0.3, 0.72);
     const portrait = width / height < 0.85;
-    const fit = Math.min(1, width / (portrait && long ? 3.3 : 3.9));
-    const travel = width * 0.5 + 1.9 * fit;
+    const fit = Math.min(1.2, width / (portrait && long ? 3.3 : 3.9));
+    // Tools rise with the scroll, so they never cross the copy beside them.
+    const travel = height * 0.5 + 1.8 * fit;
     const drift = still ? 0 : Math.sin(state.clock.elapsedTime * 0.5) * 0.05;
     const look = still ? { x: 0, y: 0 } : pointer.current;
 
-    g.position.x = (arriving ** 2 - leaving ** 2) * travel;
+    g.position.y = (leaving ** 2 - arriving ** 2) * travel;
     g.rotation.set(
       lerp(from[0], to[0], turn) + look.y * 0.1,
       lerp(from[1], to[1], turn) + look.x * 0.18 + drift,
@@ -80,8 +81,7 @@ export function ToolScene({ active, ...stage }: SceneProps) {
     <ambientLight intensity={0.25} />
     <directionalLight castShadow intensity={2.2} position={[3, 5, 4]} />
     <pointLight color="#d7282f" intensity={18} position={[-3, -0.5, -2]} />
-    <group position={[0, -0.48, 0]}><Stage {...stage} /></group>
-    <ContactShadows blur={2.6} far={3} opacity={0.55} position={[0, -1.6, 0]} scale={9} />
+    <Stage {...stage} />
     <Environment resolution={256}>
       <Lightformer form="rect" intensity={3} position={[0, 4, 2]} rotation-x={Math.PI / 2} scale={[8, 2, 1]} />
       <Lightformer form="rect" intensity={1.6} position={[-4, 1, 1]} rotation-y={Math.PI / 2} scale={[4, 2, 1]} />

@@ -28,8 +28,10 @@ const helpLinks = [
 export default function HomePage() {
   const nextTradeFair = getNextTradeFair();
   return <>
-    <HeroSection event={nextTradeFair} />
-    <ToolShowcase />
+    <div className="home-split">
+      <HeroSection event={nextTradeFair} />
+      <ToolShowcase />
+    </div>
     <section className="section section-center" id="intro">
       <div className="shell">
         <SectionHeading title="Our product range" copy="Newly developed, automotive, woodworking and plumbing tools, spanners and vices. Open a range to see what is in it." />

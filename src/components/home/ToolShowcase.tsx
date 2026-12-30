@@ -92,7 +92,7 @@ export function ToolShowcase() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {webgl === false ? <img alt="" className="showcase-photo" src={encodeURI(showcaseTools[index].photo)} /> : null}
       </div>
-      <div className="shell showcase-copy">
+      <div className="showcase-copy">
         <h2 className="sr-only" id="showcase-title">Euro Forge automotive tools</h2>
         <div className="showcase-captions">
           {showcaseTools.map((tool, order) => <div className={`showcase-caption${order === index ? " is-current" : ""}${order < index ? " is-past" : ""}`} key={tool.id}>

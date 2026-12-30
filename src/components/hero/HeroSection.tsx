@@ -16,13 +16,6 @@ export function HeroSection({ event }: { event?: TradeFair }) {
       const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
       intro.from(".hero-word", { yPercent: 110, duration: 1, stagger: 0.06 }, 0.1)
         .from(".hero-reveal", { autoAlpha: 0, y: 18, duration: 0.7, stagger: 0.08, ease: "power3.out" }, 0.45);
-      gsap.to(".hero-main", {
-        scale: 0.92,
-        autoAlpha: 0,
-        y: -60,
-        ease: "none",
-        scrollTrigger: { trigger: element, start: "top top", end: "bottom top", scrub: 0.4 },
-      });
     }, element);
     return () => context.revert();
   }, []);
