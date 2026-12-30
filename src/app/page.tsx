@@ -11,7 +11,7 @@ import { publicAssetIfAvailable } from "@/lib/public-asset";
 import { getNextTradeFair } from "@/data/trade-fairs";
 import { manufacturingGalleryImages } from "@/data/manufacturing-images";
 import { ExportMap } from "@/components/global/ExportMap";
-import { WrenchShowcase } from "@/components/home/WrenchShowcase";
+import { ToolShowcase } from "@/components/home/ToolShowcase";
 import { ProductRangeAccordion } from "@/components/home/ProductRangeAccordion";
 
 export const revalidate = 60;
@@ -29,7 +29,7 @@ export default function HomePage() {
   const nextTradeFair = getNextTradeFair();
   return <>
     <HeroSection event={nextTradeFair} />
-    <WrenchShowcase />
+    <ToolShowcase />
     <section className="section section-center" id="intro">
       <div className="shell">
         <SectionHeading title="Our product range" copy="Newly developed, automotive, woodworking and plumbing tools, spanners and vices. Open a range to see what is in it." />

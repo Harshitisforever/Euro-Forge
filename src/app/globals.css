@@ -806,20 +806,29 @@ textarea.form-control { min-height: 148px; padding-block: var(--space-sm); resiz
 .hero-word-mask { display: inline-block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; vertical-align: bottom; }
 .hero-word { display: inline-block; will-change: transform; }
 .hero-main { transform-origin: 50% 40%; }
-.showcase { position: relative; height: 320vh; margin-block: var(--space-2xl); }
-.showcase-sticky { position: sticky; top: 0; display: grid; height: 100svh; overflow: hidden; }
+.showcase { position: relative; height: calc(100vh + var(--showcase-count) * 75vh); margin-block: var(--space-2xl); }
+.showcase-sticky { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr); height: 100svh; overflow: hidden; }
 .showcase-canvas { position: absolute; inset: 0; }
 .showcase-canvas canvas { touch-action: pan-y; }
 .showcase-copy { position: relative; z-index: var(--z-raised); display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: calc(var(--header-height) + clamp(var(--space-lg), 6vh, var(--space-2xl))); pointer-events: none; text-align: center; }
 .showcase-captions { display: grid; width: 100%; }
-.showcase-caption { grid-area: 1 / 1; }
+.showcase-caption { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(24px); transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s 260ms; }
+.showcase-caption.is-past { transform: translateY(-24px); }
+.showcase-caption.is-current { visibility: visible; opacity: 1; transform: none; transition: opacity 480ms var(--ease-out) 140ms, transform 480ms var(--ease-out) 140ms, visibility 0s; }
 .showcase-caption-title { margin: 0; color: var(--color-ink); font-size: clamp(2rem, 3.4vw + 0.75rem, 3.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
 .showcase-caption-copy { margin: var(--space-sm) 0 0; color: var(--color-muted); font-size: clamp(1.0625rem, 0.5vw + 0.95rem, 1.375rem); }
 .showcase-cta { margin-top: var(--space-md); pointer-events: auto; }
+.showcase-photo { position: absolute; inset: 42% 0 auto; width: min(80%, 560px); height: 38%; margin-inline: auto; border-radius: var(--radius-card); background: var(--color-plate); object-fit: contain; }
+.showcase-tabs { position: relative; display: flex; max-width: 100%; margin-top: auto; margin-bottom: var(--space-lg); overflow-x: auto; pointer-events: auto; scrollbar-width: none; }
+.showcase-tabs::-webkit-scrollbar { display: none; }
+.showcase-tab { position: relative; flex: none; min-height: 44px; padding: 0 var(--space-md); border: 0; background: none; color: var(--color-muted); font: 500 var(--text-sm) / 1 var(--font-body); white-space: nowrap; cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
+.showcase-tab::after { content: ""; position: absolute; inset: auto var(--space-md) 4px; height: 2px; border-radius: 2px; background: var(--color-accent); transform: scaleX(0); transition: transform 320ms var(--ease-out); }
+.showcase-tab:hover, .showcase-tab[aria-current] { color: var(--color-ink); }
+.showcase-tab[aria-current]::after { transform: scaleX(1); }
+.showcase-tab:focus-visible { outline-offset: -3px; }
 .showcase.is-still { height: auto; }
-.showcase.is-still .showcase-sticky { position: relative; height: auto; min-height: 80svh; }
-.showcase.is-still .showcase-captions { gap: var(--space-lg); }
-.showcase.is-still .showcase-caption { grid-area: auto; }
+.showcase.is-still .showcase-sticky { position: relative; }
+.showcase.is-still .showcase-caption, .showcase.is-still .showcase-tab::after { transition: none; }
 
 .btn { position: relative; overflow: hidden; transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .btn:hover { transform: translateY(-2px); }
@@ -830,7 +839,7 @@ textarea.form-control { min-height: 148px; padding-block: var(--space-sm); resiz
 .family-card, .product-card, .photo-card { transition: transform 400ms var(--ease-out), background-color var(--dur-short) var(--ease-out); }
 
 @media (max-width: 760px) {
-  .showcase { height: 260vh; }
+  .showcase { height: calc(100vh + var(--showcase-count) * 60vh); }
 }
 
 @media (prefers-reduced-motion: reduce) {
