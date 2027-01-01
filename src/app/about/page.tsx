@@ -36,7 +36,6 @@ export default function AboutPage() {
         <div className="stat-row about-profile-stat-row">
           <div className="stat"><strong>2007</strong><span>Established</span></div>
           <div className="stat"><strong>{company.productionUnits}</strong><span>Production units</span></div>
-          {/* <div className="stat"><strong>39</strong><span>Our Products</span></div> */}
           <div className="stat"><strong>160+</strong><span>Workforce</span></div>
         </div>
         <div aria-label="Euro Forge catalogue and location facts" className="about-profile-strip">

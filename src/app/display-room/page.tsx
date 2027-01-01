@@ -22,7 +22,7 @@ const displayRoomImages = displayRoomLandscapes.flatMap((image, index) => {
   return portrait ? [image, portrait] : [image];
 });
 const meetingRoomImages = assets.meetingRoom
-  .map((src, index) => ({ src, alt: `Euro Forge meeting room` }))
+  .map((src) => ({ src, alt: "Euro Forge meeting room" }))
   .filter(({ src }) => Boolean(publicAssetIfAvailable(src)));
 
 export default function DisplayRoomPage() {

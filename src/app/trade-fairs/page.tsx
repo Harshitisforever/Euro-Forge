@@ -69,7 +69,7 @@ export default function TradeFairsPage() {
             <PhotoGallery
               className="international-event-gallery"
               images={assets.internationalEvents
-                .map((src, index) => ({ src, alt: `Euro Forge at an exhibition` }))
+                .map((src) => ({ src, alt: "Euro Forge at an exhibition" }))
                 .filter(({ src }) => Boolean(publicAssetIfAvailable(src)))}
               label="Euro Forge international presence photographs"
               sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"

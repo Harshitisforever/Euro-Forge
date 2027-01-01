@@ -6,7 +6,6 @@ export type ToolListing = {
   image?: string;
   /** Further photos; the first is `image`. */
   images?: string[];
-  model?: string;
   /** Slug of the ToolGroup this listing belongs to. */
   group?: string;
   standard?: string;
@@ -147,7 +146,7 @@ export function toolSlug(listing: ToolListing): string {
 export function toolListings(category: ToolCategory): ToolListing[] {
   const referenced = (category.productReferences ?? []).flatMap((reference) => {
     const product = products.find((item) => item.reference === reference);
-    return product ? [{ reference: `EF ${product.reference}`, name: product.name, image: product.image, images: product.images, model: product.model }] : [];
+    return product ? [{ reference: `EF ${product.reference}`, name: product.name, image: product.image, images: product.images }] : [];
   });
   return [...referenced, ...category.products];
 }

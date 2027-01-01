@@ -6,8 +6,8 @@
  */
 const drawingDirectory = "/assets/product-drawings";
 
-export type SizeTable = { title?: string; columns: string[]; rows: string[][] };
-export type ProductDrawing = { src: string; width: number; height: number };
+type SizeTable = { title?: string; columns: string[]; rows: string[][] };
+type ProductDrawing = { src: string; width: number; height: number };
 export type ProductSpec = { drawings: ProductDrawing[]; tables: SizeTable[]; note?: string };
 
 export const productSpecs: Record<number, ProductSpec> = {

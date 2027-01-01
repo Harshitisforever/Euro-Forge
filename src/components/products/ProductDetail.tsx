@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { Product3DViewer } from "@/components/three/Product3DViewer";
 import { ProductSpecs } from "@/components/products/ProductSpecs";
+import { AssetImage } from "@/components/ui/AssetImage";
 import { PhotoGallery } from "@/components/ui/PhotoGallery";
 import type { ProductSpec } from "@/data/product-specs";
 import type { ProductTypes } from "@/data/product-types";
 import { publicAssetIfAvailable } from "@/lib/public-asset";
 
-export type Crumb = { label: string; href?: string };
+type Crumb = { label: string; href?: string };
 
 export type ProductDetailProps = {
   /** Model number as shown to buyers, e.g. "EF 131" or "A-194". Left out until a number is assigned. */
@@ -20,7 +20,6 @@ export type ProductDetailProps = {
   images: string[];
   /** Square frames, for full-background photos rather than catalogue cut-outs. */
   squarePhotos?: boolean;
-  model?: string;
   details: string[];
   detailsTitle: string;
   detailsNote?: string;
@@ -32,10 +31,9 @@ export type ProductDetailProps = {
 };
 
 /** Product detail layout shared by the automotive range and the tools section. */
-export function ProductDetail({ code, name, family, description, path, breadcrumbs, images: candidateImages, squarePhotos = false, model, details, detailsTitle, detailsNote, specs, types, related, back }: ProductDetailProps) {
+export function ProductDetail({ code, name, family, description, path, breadcrumbs, images: candidateImages, squarePhotos = false, details, detailsTitle, detailsNote, specs, types, related, back }: ProductDetailProps) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.euroforge.co.in";
   const images = candidateImages.flatMap((src) => publicAssetIfAvailable(src) ?? []);
-  const modelUrl = model ? publicAssetIfAvailable(model) : undefined;
   const title = code ? `${code} ${name}` : name;
   const trail: Crumb[] = [{ label: "Home", href: "/" }, ...breadcrumbs];
 
@@ -68,7 +66,7 @@ export function ProductDetail({ code, name, family, description, path, breadcrum
         </span>)}
       </nav>
       <div className={`product-detail${squarePhotos ? " square-photos" : ""}`} style={{ marginTop: "var(--space-xl)" }}>
-        <Product3DViewer imageFit="contain" imageUrl={images[0]} label={`Euro Forge ${title}`} modelUrl={modelUrl} />
+        <AssetImage alt={`Euro Forge ${title}`} label={`Euro Forge ${title} — photo coming soon`} objectFit="contain" src={images[0]} />
         <div className="product-detail-copy">
           <h1 className="display product-detail-title">{title}</h1>
           <p className="body-copy">{description}</p>

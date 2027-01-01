@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const TEXT = ".section-title, .section-heading .body-copy, .split .body-copy, .split .section-action-row, .split .body-copy + .btn, .page-hero .display, .page-hero .body-copy, .export-map-layout, .help-list, .stat-row:not(.hero-stats)";
-const CARDS = ".family-card, .product-card, .photo-card, .manufacturing-stage-card, .cert-card, .leader-card, .event-card, .resource-card, .process-card, .previous-exhibition-list li";
+const CARDS = ".family-card, .product-card, .photo-card, .manufacturing-stage-card, .cert-card, .leader-card, .event-card, .previous-exhibition-list li";
 const ZOOM = ".split-photo img";
 
 export function MotionLayer() {

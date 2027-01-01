@@ -26,13 +26,6 @@ export const tradeFairs: TradeFair[] = [
   },
 ];
 
-export const previousExhibitions = [
-  { id: "cologne-fair", name: "Cologne Fair, Germany" },
-  { id: "mettex", name: "Mettex, Russia" },
-  { id: "ihf", name: "IHF (International Hardware Fair), India, Delhi" },
-  { id: "canton-fair", name: "Canton Fair" },
-];
-
 function dateOnly(value: string): Date {
   const [year, month, day] = value.split("-").map(Number);
   return new Date(year, month - 1, day);

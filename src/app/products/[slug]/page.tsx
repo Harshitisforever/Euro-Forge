@@ -50,7 +50,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     detailsTitle="Options in this family"
     family={product.family}
     images={product.images}
-    model={product.model}
     name={product.name}
     path={`/products/${slug}`}
     specs={productSpecs[product.reference]}

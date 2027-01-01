@@ -60,7 +60,6 @@ export default async function ToolProductPage({ params }: { params: Promise<{ ca
     detailsTitle="Specifications"
     family={family.name}
     images={listing.images ?? (listing.image ? [listing.image] : [])}
-    model={listing.model}
     name={listing.name}
     path={`/tools/${category.slug}/${slug}`}
     specs={efReference ? productSpecs[Number(efReference)] : undefined}

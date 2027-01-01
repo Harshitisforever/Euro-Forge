@@ -31,9 +31,7 @@ export const assets = {
     "/assets/factory photos/389A9002.JPG",
     "/assets/factory photos/389A9183.JPG",
     "/assets/factory photos/389A9252.JPG",
-    "/assets/factory photos/389A9009.JPG",
     "/assets/factory photos/389A9389.JPG",
-    "/assets/factory photos/389A9022.JPG",
     "/assets/factory photos/389A9025.JPG",
     "/assets/factory photos/389A9482.JPG",
   ],
@@ -93,6 +91,5 @@ export const assets = {
     sedex: "/assets/certificates/Sedex Certificate.pdf",
     msmeZedBronze: "/assets/certificates/Pledge.pdf",
   },
-  whatsappQr: "/assets/contact/whatsapp-qr.png",
 };
 

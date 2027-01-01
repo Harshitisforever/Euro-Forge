@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ToolListingGrid } from "@/components/tools/ToolListingGrid";
 import { type ToolCategory, toolFamily, toolListings, toolSlug } from "@/data/tool-categories";
 import { publicAssetIfAvailable } from "@/lib/public-asset";

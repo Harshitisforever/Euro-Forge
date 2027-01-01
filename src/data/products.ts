@@ -9,7 +9,6 @@ export type Product = {
   details: string[];
   image: string;
   images: string[];
-  model?: string;
 };
 
 type Family = {
@@ -96,7 +95,6 @@ export const products: Product[] = families.flatMap((family) =>
     details: family.details,
     image: productImages[reference][0],
     images: productImages[reference],
-    model: `/assets/models/EF-${reference}.glb`,
   })),
 );
 
