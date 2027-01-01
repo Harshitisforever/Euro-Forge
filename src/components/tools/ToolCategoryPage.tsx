@@ -1,5 +1,5 @@
 import { ToolListingGrid } from "@/components/tools/ToolListingGrid";
-import { type ToolCategory, toolFamily, toolListings, toolSlug } from "@/data/tool-categories";
+import { type ToolCategory, toolFamily, toolSlug } from "@/data/tool-categories";
 import { publicAssetIfAvailable } from "@/lib/public-asset";
 
 export function ToolCategoryPage({ category, initialGroup }: { category: ToolCategory; initialGroup?: string }) {
@@ -17,7 +17,7 @@ export function ToolCategoryPage({ category, initialGroup }: { category: ToolCat
         groups={category.groups}
         initialGroup={group}
         key={group}
-        listings={toolListings(category).map((item) => {
+        listings={category.products.map((item) => {
           const family = toolFamily(category, item);
           return {
             ...item,

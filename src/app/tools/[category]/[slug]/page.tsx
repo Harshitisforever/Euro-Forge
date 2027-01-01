@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/products/ProductDetail";
 import { productSpecs } from "@/data/product-specs";
-import { getToolCategory, getToolListing, toolCategories, toolFamily, toolListings, toolSlug } from "@/data/tool-categories";
+import { getToolCategory, getToolListing, toolCategories, toolFamily, toolSlug } from "@/data/tool-categories";
 
 export function generateStaticParams() {
-  return toolCategories.flatMap((category) => toolListings(category)
+  return toolCategories.flatMap((category) => category.products
     .filter((listing) => listing.name)
     .map((listing) => ({ category: category.slug, slug: toolSlug(listing) })));
 }
@@ -38,7 +38,7 @@ export default async function ToolProductPage({ params }: { params: Promise<{ ca
   if (!found) notFound();
   const { category, listing, slug } = found;
   const family = toolFamily(category, listing);
-  const siblings = toolListings(category).filter((item) => item.name && toolSlug(item) !== slug);
+  const siblings = category.products.filter((item) => item.name && toolSlug(item) !== slug);
   const related = [
     ...siblings.filter((item) => item.group === listing.group),
     ...siblings.filter((item) => item.group !== listing.group),

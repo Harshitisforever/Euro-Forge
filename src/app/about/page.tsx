@@ -4,6 +4,7 @@ import { PhotoGallery } from "@/components/ui/PhotoGallery";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { assets } from "@/data/assets";
 import { company } from "@/data/company";
+import { history } from "@/data/history";
 import { manufacturingFloorPhoto } from "@/data/manufacturing-images";
 import { pageMetadata } from "@/lib/page-metadata";
 import { publicAssetIfAvailable } from "@/lib/public-asset";
@@ -19,10 +20,23 @@ export default function AboutPage() {
   ];
 
   return <>
-    <section className="page-hero grid-pattern">
+    <section className="page-hero about-hero grid-pattern">
       <div className="shell">
         <h1 className="display" style={{ maxWidth: 1050, margin: "0 0 var(--space-lg)" }}>Hand tool makers in Jalandhar, since 2007</h1>
         <p className="body-copy">Automotive hand tools, made in our own units and exported worldwide.</p>
+        <div className="about-opening">
+          <LeadershipSection />
+          <section aria-labelledby="history-heading" id="history">
+            <h2 className="about-opening-title" id="history-heading">Our history</h2>
+            <ol className="history-list">
+              {history.map(({ when, title, text }) => <li key={when}>
+                <span className="history-when">{when}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>)}
+            </ol>
+          </section>
+        </div>
       </div>
     </section>
 
@@ -73,7 +87,5 @@ export default function AboutPage() {
         <CertificationGrid />
       </div>
     </section>
-
-    <LeadershipSection />
   </>;
 }

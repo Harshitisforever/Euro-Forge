@@ -1,4 +1,4 @@
-import { products } from "@/data/products";
+import { productImages } from "@/data/product-images";
 
 export type ToolListing = {
   reference: string;
@@ -22,11 +22,8 @@ export type ToolCategory = {
   slug: string;
   name: string;
   description: string;
-  /** EF references from the automotive product data to list in this category. */
-  productReferences?: number[];
-  /** Sub-ranges shown as a filter on the category page, and as a nav submenu when navGroups is set. */
+  /** Sub-ranges shown as a filter on the category page. */
   groups?: ToolGroup[];
-  navGroups?: boolean;
   products: ToolListing[];
   emptyMessage: string;
 };
@@ -40,8 +37,10 @@ export const toolCategories: ToolCategory[] = [
     slug: "woodworking",
     name: "Woodworking Tools",
     description: "Euro Forge hand planes for woodworking: a jack plane for general stock removal and flattening, and a block plane for end grain and fine trimming.",
-    productReferences: [131, 132],
-    products: [],
+    products: [
+      { reference: "EF 131", name: "Jack Plane", image: productImages[131][0] },
+      { reference: "EF 132", name: "Block Plane", image: productImages[132][0] },
+    ],
     emptyMessage: "Woodworking tools will be listed here as they become available.",
   },
   {
@@ -94,7 +93,6 @@ export const toolCategories: ToolCategory[] = [
     slug: "vices",
     name: "Vices",
     description: "Industrial vices for secure workpiece holding in workshops, manufacturing and machining: fabricated steel, cast iron and drop-forged bench vices, machine, drill and portable table vices, in fixed or swivel-base designs.",
-    navGroups: true,
     groups: [
       { slug: "bench-vice", name: "Bench Vices", description: "Fabricated steel, cast iron and drop-forged bench vices, with tool room, pipe, offset and baby vice models, in fixed or swivel-base designs for workshop benches." },
       { slug: "machine-vice", name: "Machine Vice", description: "Angular and milling machine vices that hold workpieces securely on machine tables during machining." },
@@ -142,17 +140,8 @@ export function toolSlug(listing: ToolListing): string {
   return slugify(`${listing.reference} ${listing.name ?? ""}`);
 }
 
-/** Every listing shown in a category, including EF products pulled in by reference. */
-export function toolListings(category: ToolCategory): ToolListing[] {
-  const referenced = (category.productReferences ?? []).flatMap((reference) => {
-    const product = products.find((item) => item.reference === reference);
-    return product ? [{ reference: `EF ${product.reference}`, name: product.name, image: product.image, images: product.images }] : [];
-  });
-  return [...referenced, ...category.products];
-}
-
 export function getToolListing(category: ToolCategory, slug: string): ToolListing | undefined {
-  return toolListings(category).find((listing) => toolSlug(listing) === slug);
+  return category.products.find((listing) => toolSlug(listing) === slug);
 }
 
 /** The group a listing belongs to, or the category itself, as the "family" shown on cards and detail pages. */

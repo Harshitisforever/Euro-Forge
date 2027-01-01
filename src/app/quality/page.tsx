@@ -10,7 +10,7 @@ export const metadata = pageMetadata("Quality Management & Testing", "Review Eur
 
 export default function QualityPage() {
   return <>
-    <section className="page-hero grid-pattern"><div className="shell"><h1 className="display" style={{ maxWidth: 1100, margin: "0 0 var(--space-lg)" }}>Quality and testing</h1><p className="body-copy">ISO 9001:2015 and ISO 45001:2018 certified. Open any certificate below.</p></div></section>
+    <section className="page-hero grid-pattern"><div className="shell"><h1 className="display" style={{ maxWidth: 1100, margin: "0 0 var(--space-lg)" }}>Quality and testing</h1><p className="body-copy">ISO 9001:2015 and ISO 45001:2018 certified, and a SEDEX member. Open any certificate below.</p></div></section>
     <section className="section topline"><div className="shell"><SectionHeading title="Certificates and management systems" />
       <CertificationGrid />
     </div></section>

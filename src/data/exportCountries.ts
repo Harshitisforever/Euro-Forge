@@ -7,7 +7,6 @@ export interface ExportCountry {
   productCategories: string[];
   catalogueScope?: "FULL CATALOGUE";
   popupText: string;
-  publishingNote?: string;
 }
 
 /** Shared by the United States, Mexico and Canada, which take the same range. */

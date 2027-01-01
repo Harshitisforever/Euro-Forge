@@ -3,11 +3,11 @@ import { ChevronDown } from "lucide-react";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { categories, products } from "@/data/products";
 import { newlyDevelopedHref, newlyDevelopedProducts } from "@/data/newly-developed";
-import { toolCategories, toolListings, toolSlug } from "@/data/tool-categories";
+import { toolCategories } from "@/data/tool-categories";
 import { publicAssetIfAvailable } from "@/lib/public-asset";
 
 type RangeCard = { key: string; title: string; meta: string; href: string; image?: string };
-type Range = { id: string; name: string; summary: string; count: number; href: string; cta: string; cards: RangeCard[] };
+type Range = { id: string; name: string; summary: string; count: number; href?: string; cta?: string; cards: RangeCard[] };
 
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
@@ -26,34 +26,19 @@ function buildRanges(): Range[] {
     }),
   };
 
-  const tools = toolCategories.map((category): Range => {
-    const listings = toolListings(category);
-    const groupsWithItems = (category.groups ?? []).map((group) => ({ group, items: listings.filter((item) => item.group === group.slug) })).filter(({ items }) => items.length > 0);
-    const cards: RangeCard[] = groupsWithItems.length > 1
-      ? groupsWithItems.map(({ group, items }) => ({
-        key: group.slug,
-        title: group.name,
-        meta: plural(items.length, "product"),
-        href: `/tools/${category.slug}?type=${group.slug}`,
-        image: items.map((item) => item.image && publicAssetIfAvailable(item.image)).find(Boolean),
-      }))
-      : listings.map((item) => ({
-        key: `${item.reference}-${item.name}`,
-        title: item.name ?? item.reference,
-        meta: item.reference,
-        href: item.name ? `/tools/${category.slug}/${toolSlug(item)}` : `/tools/${category.slug}`,
-        image: item.image ? publicAssetIfAvailable(item.image) : undefined,
-      }));
-    return {
-      id: category.slug,
-      name: category.name,
-      summary: category.description.split(/(?<=\.)\s/)[0],
-      count: listings.length,
+  const merchandising: Range = {
+    id: "merchandising",
+    name: "Merchandising Products",
+    summary: "Woodworking tools, plumbing tools, spanners and vices.",
+    count: toolCategories.reduce((total, category) => total + category.products.length, 0),
+    cards: toolCategories.map((category) => ({
+      key: category.slug,
+      title: category.name,
+      meta: plural(category.products.length, "product"),
       href: `/tools/${category.slug}`,
-      cta: `View all ${category.name.toLowerCase()}`,
-      cards,
-    };
-  });
+      image: category.products.map((item) => item.image && publicAssetIfAvailable(item.image)).find(Boolean),
+    })),
+  };
 
   const newlyDeveloped: Range = {
     id: "newly-developed",
@@ -71,7 +56,7 @@ function buildRanges(): Range[] {
     })),
   };
 
-  return [newlyDeveloped, automotive, ...tools];
+  return [newlyDeveloped, automotive, merchandising];
 }
 
 export function ProductRangeAccordion() {
@@ -98,10 +83,10 @@ export function ProductRangeAccordion() {
               <div><h3>{card.title}</h3><span className="family-number">{card.meta}</span></div>
             </Link>)}
           </div> : <p className="range-empty">We are finishing development on new tools. Ask the team what is coming next.</p>}
-          <div className="section-action-row range-actions">
+          {range.href && <div className="section-action-row range-actions">
             <Link className="btn btn-primary" href={range.href}>{range.cta}</Link>
             {range.cards.length === 0 && <Link className="btn" href="/contact">Ask about new tools</Link>}
-          </div>
+          </div>}
         </div>
       </details>;
     })}

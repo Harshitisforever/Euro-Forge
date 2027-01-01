@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { products } from "@/data/products";
 import { publicAssetIfAvailable } from "@/lib/public-asset";
 
-export const metadata = pageMetadata("Professional Automotive Hand Tools", "Explore 39 Euro Forge automotive hand tool references across eight wheel wrench, socket, drive tool and workshop product families.", "/products");
+export const metadata = pageMetadata("Professional Automotive Hand Tools", "Explore 37 Euro Forge automotive hand tool references across eight wheel wrench, socket, drive tool and workshop product families.", "/products");
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ family?: string }> }) {
   const { family } = await searchParams;
@@ -31,7 +31,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       </section>
       <section aria-labelledby="product-index" className="section topline">
         <h2 className="section-title" id="product-index">The full product range</h2>
-        <p className="body-copy" style={{ marginBottom: "var(--space-xl)" }}>39 products in eight families. Search by name or EF number.</p>
+        <p className="body-copy" style={{ marginBottom: "var(--space-xl)" }}>{products.length} products in eight families. Search by name or EF number.</p>
         <ProductGrid availableImageReferences={availableImageReferences} initialCategory={family || "all"} key={family || "all"} />
         <p className="catalogue-note">Need dimensions, packing or code-level table information? <a href={assets.cataloguePdf} rel="noreferrer" target="_blank">Open the original catalogue PDF</a>.</p>
       </section>

@@ -72,8 +72,8 @@ const families: Family[] = [
   {
     name: "Garage & Workshop",
     slug: "workshop",
-    description: "Tyre levers, pullers, lubrication tools, vices, planes, pliers, cutters and specialist service tools extending beyond wheel work.",
-    refs: [[122, "Tyre Lever"], [123, "Telescopic L-Shaped Wrench"], [124, "Spring Puller"], [125, "Grease Gun"], [126, "Pump Oiler, Perfetto Type"], [127, "Pump Oiler, Rigid Type"], [128, "Suction Gun"], [129, "Oil Filter Wrenches"], [130, "Baby Vice Clamp & Swivel Base"], [131, "Jack Plane"], [132, "Block Plane"], [133, "Water Pump Plier, Groove Joint"], [134, "Top Cutter"], [135, "Bearing Puller"], [136, "Tin Cutter"], [137, "Piston Ring Compressor"], [138, "5 Piece Shower Wrench Set"]],
+    description: "Tyre levers, pullers, lubrication tools, vices, pliers, cutters and specialist service tools extending beyond wheel work.",
+    refs: [[122, "Tyre Lever"], [123, "Telescopic L-Shaped Wrench"], [124, "Spring Puller"], [125, "Grease Gun"], [126, "Pump Oiler, Perfetto Type"], [127, "Pump Oiler, Rigid Type"], [128, "Suction Gun"], [129, "Oil Filter Wrenches"], [130, "Baby Vice Clamp & Swivel Base"], [133, "Water Pump Plier, Groove Joint"], [134, "Top Cutter"], [135, "Bearing Puller"], [136, "Tin Cutter"], [137, "Piston Ring Compressor"], [138, "5 Piece Shower Wrench Set"]],
     details: [],
   },
 ];

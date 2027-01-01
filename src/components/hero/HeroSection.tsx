@@ -34,7 +34,7 @@ export function HeroSection({ event }: { event?: TradeFair }) {
       <dl className="stat-row hero-stats">
         <div className="stat"><dt>Established</dt><dd>2007</dd></div>
         <div className="stat"><dt>Catalogue range</dt><dd>EF 100–138</dd></div>
-        <div className="stat"><dt>Certified</dt><dd>ISO 9001 · 45001</dd></div>
+        <div className="stat"><dt>Certificates</dt><dd>ISO 9001 · 45001 · SEDEX</dd></div>
       </dl>
     </div>
   </section>;

@@ -10,7 +10,6 @@ export const company = {
   whatsapp: "+91 81958 00875",
   coordinates: { latitude: 31.338083, longitude: 75.520927 },
   emails: ["amit@euroforge.co.in", "harshit@euroforge.co.in", "infoeuroforge@gmail.com"],
-  established: 2007,
   productionUnits: 5,
 };
 

@@ -59,29 +59,24 @@ export function LeadershipSection() {
     return () => window.removeEventListener("keydown", handleEscape, true);
   }, [closeProfile, selectedLeader]);
 
-  return <section aria-labelledby="leadership-heading" className="section topline">
-    <div className="shell">
-      <div className="leadership-heading" id="leadership">
-        <h2 className="section-title" id="leadership-heading">Meet the people behind Euro Forge</h2>
-        <p className="body-copy">Company leadership brings together decades of hand tools manufacturing experience and a global outlook on sales and customer relationships.</p>
-      </div>
-      <div className="leadership-grid">
-        {leaders.map((leader) => <article className="leader-card" key={leader.email}>
-          <AssetImage alt={`Company photograph associated with ${leader.name}`} className="leader-photo" label={`${leader.name} portrait`} src={leader.image} />
-          <div className="leader-card-content">
-            <h3>{leader.name}</h3>
-            <p className="leader-role">{leader.role}</p>
-            <p className="leader-introduction">{leader.introduction}</p>
-            <a className="leader-email" href={`mailto:${leader.email}`}>{leader.email}</a>
-            <button aria-haspopup="dialog" aria-label={`View full profile for ${leader.name}`} className="leader-profile-button" onClick={() => {
-              setIsClosing(false);
-              setSelectedLeader(leader);
-            }} type="button">
-              View full profile
-            </button>
-          </div>
-        </article>)}
-      </div>
+  return <section aria-labelledby="leadership-heading" id="leadership">
+    <h2 className="about-opening-title" id="leadership-heading">Our leadership</h2>
+    <div className="leadership-grid">
+      {leaders.map((leader) => <article className="leader-card" key={leader.email}>
+        <AssetImage alt={`Company photograph associated with ${leader.name}`} className="leader-photo" label={`${leader.name} portrait`} src={leader.image} />
+        <div className="leader-card-content">
+          <h3>{leader.name}</h3>
+          <p className="leader-role">{leader.role}</p>
+          <p className="leader-introduction">{leader.introduction}</p>
+          <a className="leader-email" href={`mailto:${leader.email}`}>{leader.email}</a>
+          <button aria-haspopup="dialog" aria-label={`View full profile for ${leader.name}`} className="leader-profile-button" onClick={() => {
+            setIsClosing(false);
+            setSelectedLeader(leader);
+          }} type="button">
+            View full profile
+          </button>
+        </div>
+      </article>)}
     </div>
     <dialog
       aria-labelledby={selectedLeader ? `${profileId(selectedLeader)}-name` : undefined}

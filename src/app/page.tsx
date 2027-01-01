@@ -15,7 +15,7 @@ import { ToolShowcase } from "@/components/home/ToolShowcase";
 import { ProductRangeAccordion } from "@/components/home/ProductRangeAccordion";
 
 export const revalidate = 60;
-export const metadata = pageMetadata("Automotive Hand Tools Manufacturer & Exporter in India", "Euro Forge manufactures and exports automotive hand tools from Jalandhar, India: wheel wrenches, sockets, drive and workshop tools. ISO 9001 certified. Send an enquiry.", "/");
+export const metadata = pageMetadata("Automotive Hand Tools Manufacturer & Exporter in India", "Euro Forge manufactures and exports automotive hand tools from Jalandhar, India: wheel wrenches, sockets, drive and workshop tools. ISO 9001 certified, SEDEX member.", "/");
 
 const helpLinks = [
   { label: "Choosing from the range", href: "/products" },
@@ -34,7 +34,7 @@ export default function HomePage() {
     </div>
     <section className="section section-center" id="intro">
       <div className="shell">
-        <SectionHeading title="Our product range" copy="Newly developed, automotive, woodworking and plumbing tools, spanners and vices. Open a range to see what is in it." />
+        <SectionHeading title="Our product range" copy="Newly developed tools, our automotive range, and merchandising products: woodworking, plumbing, spanners and vices. Open a range to see what is in it." />
         <ScrollReveal><ProductRangeAccordion /></ScrollReveal>
       </div>
     </section>
@@ -53,7 +53,7 @@ export default function HomePage() {
     </section>
     <section className="section">
       <div className="shell split">
-        <div><h2 className="section-title">ISO 9001 and ISO 45001 certified</h2><p className="body-copy">Product checks and operator training happen in our own testing lab.</p><Link className="btn" href="/quality">View certificates</Link></div>
+        <div><h2 className="section-title">ISO 9001 and ISO 45001 certified, SEDEX member</h2><p className="body-copy">Product checks and operator training happen in our own testing lab.</p><Link className="btn" href="/quality">View certificates</Link></div>
         <AssetImage alt="Euro Forge hand tool testing lab" className="split-photo" label="Euro Forge training and testing lab" src={publicAssetIfAvailable(assets.lab)} />
       </div>
     </section>

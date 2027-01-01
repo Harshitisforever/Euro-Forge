@@ -6,34 +6,45 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Brand } from "@/components/layout/Brand";
+import { newlyDevelopedHref, newlyDevelopedProducts } from "@/data/newly-developed";
 import { categories } from "@/data/products";
 import { toolCategories } from "@/data/tool-categories";
 
-type ProductNavItem = { label: string; href: string; children?: [label: string, href: string][] };
+type ProductNavItem = {
+  label: string;
+  /** Pages under this path belong to the group, so its submenu opens already expanded there. */
+  section: string;
+  children: [label: string, href: string][];
+};
 
 const productNav: ProductNavItem[] = [
-  { label: "Newly Developed", href: "/newly-developed" },
+  {
+    label: "Newly Developed",
+    section: "/newly-developed",
+    children: [
+      ["All Newly Developed", "/newly-developed"],
+      ...newlyDevelopedProducts.map((product): [string, string] => [product.name, newlyDevelopedHref(product)]),
+    ],
+  },
   {
     label: "Our Products (Automotive Tools)",
-    href: "/products",
+    section: "/products",
     children: [
       ["All Automotive Tools", "/products#product-index"],
       ...categories.map(({ name, slug }): [string, string] => [name, `/products?family=${slug}#product-index`]),
     ],
   },
-  ...toolCategories.map(({ name, slug, groups, navGroups }): ProductNavItem => ({
-    label: name,
-    href: `/tools/${slug}`,
-    children: navGroups && groups ? [
-      [`All ${name}`, `/tools/${slug}`],
-      ...groups.map(({ name: groupName, slug: groupSlug }): [string, string] => [groupName, `/tools/${slug}?type=${groupSlug}`]),
-    ] : undefined,
-  })),
+  {
+    label: "Merchandising Products",
+    section: "/tools",
+    children: toolCategories.map(({ name, slug }): [string, string] => [name, `/tools/${slug}`]),
+  },
 ];
 const aboutLinks = [
   ["About Us", "/about"],
-  ["Certifications", "/about#certifications"],
   ["Leadership", "/about#leadership"],
+  ["Our History", "/about#history"],
+  ["Certifications", "/about#certifications"],
   ["Display & Meeting Room", "/display-room"],
 ];
 const links = [
@@ -47,19 +58,19 @@ const links = [
 
 /** The product group whose section the current page belongs to, so its submenu opens already expanded. */
 function activeProductGroup(pathname: string): string | null {
-  return productNav.find((item) => item.children && (pathname === item.href || pathname.startsWith(`${item.href}/`)))?.label ?? null;
+  return productNav.find(({ section }) => pathname === section || pathname.startsWith(`${section}/`))?.label ?? null;
 }
 
 function ProductNavList({ expanded, onExpand, onNavigate }: { expanded: string | null; onExpand: (label: string | null) => void; onNavigate: () => void }) {
   return <>
-    {productNav.map((item) => item.children ? <div className="nav-group" key={item.label}>
+    {productNav.map((item) => <div className="nav-group" key={item.label}>
       <button aria-expanded={expanded === item.label} className="nav-link nav-group-trigger" onClick={() => onExpand(expanded === item.label ? null : item.label)} type="button">
         {item.label} <ChevronDown aria-hidden size={14} />
       </button>
       {expanded === item.label && <div className="nav-group-links">
         {item.children.map(([label, href]) => <Link className="nav-link" href={href} key={label} onClick={onNavigate}>{label}</Link>)}
       </div>}
-    </div> : <Link className="nav-link" href={item.href} key={item.label} onClick={onNavigate}>{item.label}</Link>)}
+    </div>)}
   </>;
 }
 
@@ -124,7 +135,7 @@ export function Header({ logoAvailable }: { logoAvailable: boolean }) {
     return () => document.removeEventListener("pointerdown", closeOutsideMenu);
   }, [productsOpen, aboutOpen]);
 
-  const productNavigationActive = pathname.startsWith("/products") || pathname.startsWith("/tools") || pathname === "/newly-developed";
+  const productNavigationActive = activeProductGroup(pathname) !== null;
   const aboutNavigationActive = pathname === "/about" || pathname === "/display-room";
   const closeMenus = () => {
     setOpen(false);
