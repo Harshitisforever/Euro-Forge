@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NewlyDevelopedRow } from "@/components/products/NewlyDevelopedRow";
 import { ProductDetail } from "@/components/products/ProductDetail";
+import { getApplications } from "@/data/applications";
 import { newlyDevelopedHref, newlyDevelopedPages, newlyDevelopedProducts } from "@/data/newly-developed";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -58,6 +59,7 @@ export default async function NewlyDevelopedProductPage({ params }: Params) {
     name={product.name}
     squarePhotos
     path={newlyDevelopedHref(product)}
+    applications={getApplications(product.id)}
     related={related.map((item) => ({ label: item.name, href: newlyDevelopedHref(item) }))}
   />;
 }

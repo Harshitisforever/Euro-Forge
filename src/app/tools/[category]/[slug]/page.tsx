@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/products/ProductDetail";
+import { getApplications } from "@/data/applications";
 import { productSpecs } from "@/data/product-specs";
 import { getToolCategory, getToolListing, toolCategories, toolFamily, toolSlug } from "@/data/tool-categories";
 
@@ -63,6 +64,7 @@ export default async function ToolProductPage({ params }: { params: Promise<{ ca
     name={listing.name}
     path={`/tools/${category.slug}/${slug}`}
     specs={efReference ? productSpecs[Number(efReference)] : undefined}
+    applications={getApplications(efReference ? `ef-${efReference}` : slug)}
     related={related.map((item) => ({ label: `${item.reference} ${item.name}`, href: `/tools/${category.slug}/${toolSlug(item)}` }))}
   />;
 }

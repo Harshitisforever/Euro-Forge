@@ -586,6 +586,12 @@ textarea.form-control { min-height: 148px; padding-block: var(--space-sm); resiz
 .photo-grid.product-types { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .product-types .photo-card-caption { color: var(--color-ink); font-weight: 600; }
 
+/* ---------- Product applications ---------- */
+.photo-grid.application-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 960px; margin-top: var(--space-md); }
+.application-gallery .photo-card-image { min-height: 0; aspect-ratio: 3 / 2; }
+.application-gallery .photo-card-caption { color: var(--color-ink); font-weight: 600; }
+.application-note { margin: var(--space-xs) 0 0; font-size: var(--text-sm); }
+
 /* ---------- CSR ---------- */
 .csr-portrait { min-height: 0; aspect-ratio: 4 / 5; max-height: 620px; }
 .csr-portrait img { object-position: center 25%; }
@@ -682,6 +688,7 @@ textarea.form-control { min-height: 148px; padding-block: var(--space-sm); resiz
 }
 
 @media (max-width: 480px) {
+  .photo-grid.application-gallery { grid-template-columns: minmax(0, 1fr); }
   .photo-grid.csr-gallery-three { grid-template-columns: minmax(0, 1fr); }
   .photo-grid.meeting-room-gallery { grid-template-columns: minmax(0, 1fr); }
   .export-map-market-nav { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
